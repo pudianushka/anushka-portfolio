@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: #2f4156;
+  --color-teal: #567c8d;
+  --color-sky: #c8d9e6;
+  --color-beige: #f5efeb;
+  --color-white: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-white);
+    color: var(--color-navy);
+    scroll-padding-top: 5rem;
+    color-scheme: light;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Subtle moving gradient glow on Hero Name (Navy / Teal / Sky palette) */
+.hero-name-glow {
+  background-image: linear-gradient(
+    110deg,
+    #2f4156 0%,
+    #2f4156 20%,
+    #567c8d 48%,
+    #2f4156 76%,
+    #2f4156 100%
+  );
+  background-size: 240% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 20px rgba(86, 124, 141, 0.22));
+  animation: hero-gradient-shift 6.5s ease-in-out infinite;
+}
+
+@keyframes hero-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Thin rotating gradient ring around profile photo (only ring rotates) */
+.photo-ring-spin {
+  background: conic-gradient(
+    from 0deg,
+    #567c8d 0deg,
+    #c8d9e6 95deg,
+    rgba(200, 217, 230, 0.25) 185deg,
+    #2f4156 255deg,
+    #567c8d 360deg
+  );
+  animation: ring-rotate 10s linear infinite;
+}
+
+@keyframes ring-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gentle floating motion */
+.float-gentle {
+  animation: float-bob 5.6s ease-in-out infinite;
+}
+
+.float-skill {
+  animation: float-skill-bob 4.8s ease-in-out infinite;
+}
+
+.float-orb {
+  animation: orb-drift 11s ease-in-out infinite;
+}
+
+@keyframes float-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes float-skill-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(8px, -16px, 0px);
+  }
+}
+
+/* 3D Flip Tile helpers for Skills section */
+.flip-scene {
+  perspective: 1000px;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-scene:hover .flip-card,
+.flip-scene:focus-within .flip-card,
+.flip-scene[data-flipped="true"] .flip-card {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Diagonal soft light shine sweep across buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 60%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  transform: translateX(-165%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after,
+.btn-shine:focus-visible::after {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(260%) skewX(-18deg);
+}
+
+/* Prominent LinkedIn / GitHub glow tiles */
+.social-glow-tile {
+  box-shadow:
+    0 0 0 1px rgba(200, 217, 230, 0.9),
+    0 12px 30px -12px rgba(47, 65, 86, 0.22);
+  transition:
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .social-glow-tile {
+  box-shadow:
+    0 0 0 1px rgba(86, 124, 141, 0.55),
+    0 0 28px rgba(86, 124, 141, 0.3),
+    0 16px 34px -10px rgba(47, 65, 86, 0.28);
+}
+
+/* Lighter motion on mobile */
+@media (max-width: 767px) {
+  .float-gentle {
+    animation-duration: 7.5s;
+  }
+  .float-skill,
+  .float-orb {
+    animation: none;
+  }
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-name-glow,
+  .photo-ring-spin,
+  .float-gentle,
+  .float-skill,
+  .float-orb {
+    animation: none;
+  }
+
+  .hero-name-glow {
+    background-position: 45% 50%;
+  }
+
+  .flip-card {
+    transition: none;
+  }
+
+  .btn-shine::after {
+    display: none;
+  }
+}
