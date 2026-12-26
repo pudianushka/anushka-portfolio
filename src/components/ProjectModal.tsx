@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { ProjectItem } from '../data/resume';
-import ProjectArtwork from './ProjectArtwork';
+import { GitHubIcon } from './BrandIcons';
+import { ProjectGallery, ProjectLogo } from './ProjectMedia';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -57,8 +58,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </p>
                 <h3
                   id="project-modal-title"
-                  className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#2F4156] sm:text-3xl"
+                  className="mt-2 flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-[#2F4156] sm:text-3xl"
                 >
+                  <ProjectLogo src={project.logo} />
                   {project.title}
                 </h3>
                 <p className="mt-1 text-sm text-[#567C8D]">{project.subtitle}</p>
@@ -75,7 +77,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div className="mt-6">
-              <ProjectArtwork artworkKey={project.artworkKey} />
+              <ProjectGallery key={project.id} project={project} />
             </div>
 
             <div className="mt-7 border-t border-[#C8D9E6] pt-6">
@@ -100,21 +102,34 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.stack.join(' · ')}
               </p>
 
-              {project.liveUrl ? (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-shine inline-flex items-center gap-1.5 rounded-lg bg-[#2F4156] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] whitespace-nowrap shrink-0 transition-colors hover:bg-[#567C8D]"
-                >
-                  View Live Project
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              ) : (
-                <span className="text-xs font-medium text-[#567C8D]">
-                  Status: {project.status}
-                </span>
-              )}
+              <div className="flex flex-wrap items-center gap-3">
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8D9E6] bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-[#2F4156] whitespace-nowrap shrink-0 transition-colors hover:border-[#567C8D] hover:text-[#567C8D]"
+                  >
+                    <GitHubIcon className="h-4 w-4" />
+                    GitHub
+                  </a>
+                )}
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-shine inline-flex items-center gap-1.5 rounded-lg bg-[#2F4156] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] whitespace-nowrap shrink-0 transition-colors hover:bg-[#567C8D]"
+                  >
+                    Live Demo
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="text-xs font-medium text-[#567C8D]">
+                    Status: {project.status}
+                  </span>
+                )}
+              </div>
             </div>
           </motion.div>
         </motion.div>

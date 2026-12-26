@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { RESUME_DATA, type ProjectItem, type ProjectStatus } from '../data/resume';
-import ProjectArtwork from './ProjectArtwork';
+import { ProjectLogo, ProjectPreview } from './ProjectMedia';
+import { GitHubIcon } from './BrandIcons';
 import ProjectModal from './ProjectModal';
 import TiltCard from './TiltCard';
 
@@ -41,7 +42,7 @@ function StackingProjectCard({ project, index, total, onSelect }: StackingProjec
       >
         <TiltCard className="group overflow-hidden rounded-3xl bg-[#FFFFFF] p-6 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Curtain-revealed existing ProjectArtwork */}
+            {/* Curtain-revealed screenshot, or the illustration when none exists */}
             <div className="lg:col-span-7">
               <button
                 type="button"
@@ -49,18 +50,22 @@ function StackingProjectCard({ project, index, total, onSelect }: StackingProjec
                 aria-label={`Open details for ${project.title}`}
                 className="block w-full text-left focus-visible:rounded-xl"
               >
+                {/* The unclipped wrapper is what gets observed: a fully clipped element never counts as in view. */}
                 <motion.div
-                  initial={
-                    prefersReduced
-                      ? false
-                      : { clipPath: 'inset(0% 100% 0% 0%)', scale: 1.04 }
-                  }
-                  whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
+                  initial={prefersReduced ? false : 'hidden'}
+                  whileInView="shown"
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden rounded-xl"
                 >
-                  <ProjectArtwork artworkKey={project.artworkKey} />
+                  <motion.div
+                    variants={{
+                      hidden: { clipPath: 'inset(0% 100% 0% 0%)', scale: 1.04 },
+                      shown: { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 },
+                    }}
+                    transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden rounded-xl"
+                  >
+                    <ProjectPreview project={project} />
+                  </motion.div>
                 </motion.div>
               </button>
             </div>
@@ -81,7 +86,8 @@ function StackingProjectCard({ project, index, total, onSelect }: StackingProjec
                   </span>
                 </div>
 
-                <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#2F4156]">
+                <h3 className="mt-3 flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-[#2F4156]">
+                  <ProjectLogo src={project.logo} />
                   <button
                     type="button"
                     onClick={() => onSelect(project)}
@@ -119,8 +125,20 @@ function StackingProjectCard({ project, index, total, onSelect }: StackingProjec
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#567C8D] whitespace-nowrap shrink-0 transition-colors hover:text-[#2F4156]"
                   >
-                    View Live Project
+                    Live Demo
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#567C8D] whitespace-nowrap shrink-0 transition-colors hover:text-[#2F4156]"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5" />
+                    GitHub
                   </a>
                 )}
               </div>

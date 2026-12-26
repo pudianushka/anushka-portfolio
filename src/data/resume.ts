@@ -35,6 +35,10 @@ export interface ProjectItem {
   highlights: string[];
   stack: string[];
   liveUrl?: string;
+  githubUrl?: string;
+  /** Real captures in public/assets/projects. The illustration shows until the first one exists. */
+  screenshots?: string[];
+  logo?: string;
   artworkKey: 'metracheck' | 'scholars-desk' | 'campus-connect' | 'trackademy';
   featured?: boolean;
 }
@@ -111,7 +115,7 @@ export const RESUME_DATA: PortfolioData = {
     {
       value: '4',
       label: 'Projects',
-      detail: '1 deployed, 1 active, 2 planned',
+      detail: '2 deployed, 1 active, 1 planned',
     },
     {
       value: '11',
@@ -198,6 +202,11 @@ export const RESUME_DATA: PortfolioData = {
       ],
       stack: ['AI-Assisted Analysis', 'Regulatory Compliance', 'Web Deployment'],
       liveUrl: 'https://metracheck-ai-jj9w.onrender.com/',
+      screenshots: [
+        '/assets/projects/metracheck-1.jpg',
+        '/assets/projects/metracheck-2.jpg',
+      ],
+      logo: '/assets/projects/metracheck-logo.png',
       artworkKey: 'metracheck',
       featured: true,
     },
@@ -222,16 +231,24 @@ export const RESUME_DATA: PortfolioData = {
       id: 'campus-connect',
       index: '03',
       title: 'CampusConnect',
-      subtitle: 'Student Peer Support Platform',
-      status: 'Planned',
+      subtitle: 'Student Collaboration Platform',
+      status: 'Deployed',
       summary:
-        'A student-focused platform concept streamlining campus issue reporting, peer mentoring workflows, and easier access to campus support.',
+        'A full-stack campus platform where students report maintenance issues, find peer mentors, RSVP to events, track lost items and message accepted connections.',
       highlights: [
-        'Planning a student-focused platform for campus issue reporting, peer mentoring and student support.',
-        'Defining workflows for peer-to-peer assistance and easier access to campus support.',
-        'Exploring AI-powered features to improve student support and campus interactions.',
+        'Developed and deployed a full-stack student collaboration platform using Java, Spring Boot, MySQL, HTML, CSS and JavaScript.',
+        'Implemented REST APIs, JWT-based authentication and database integration.',
+        'Deployed the application using Docker on Render with TiDB Cloud as the managed database.',
       ],
-      stack: ['Workflow Design', 'Peer Mentoring', 'AI Exploration'],
+      stack: ['Java', 'Spring Boot', 'MySQL', 'REST APIs', 'JWT', 'HTML', 'CSS', 'JavaScript', 'Docker', 'TiDB Cloud'],
+      liveUrl: 'https://campusconnect-anushka-2026.onrender.com/',
+      githubUrl: 'https://github.com/pudianushka/campusconnect-anushka-2026',
+      screenshots: [
+        '/assets/projects/campusconnect-1.jpg',
+        '/assets/projects/campusconnect-2.jpg',
+        '/assets/projects/campusconnect-3.jpg',
+      ],
+      logo: '/assets/projects/campusconnect-logo.png',
       artworkKey: 'campus-connect',
     },
     {

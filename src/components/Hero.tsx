@@ -51,6 +51,7 @@ export default function Hero() {
 
   const mailtoHref = `mailto:${RESUME_DATA.email}?subject=Hello%20Anushka%20%E2%80%94%20Internship%20Opportunity`;
   const letters = Array.from(RESUME_DATA.name);
+  const [summaryBefore, summaryAfter] = RESUME_DATA.summary.split(RESUME_DATA.education.institution);
 
   return (
     <section
@@ -120,7 +121,11 @@ export default function Hero() {
               transition={{ duration: 0.55, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
               className="mx-auto mt-5 max-w-[54ch] text-center text-base leading-[1.68] text-[#435B6B] lg:mx-0 lg:text-left"
             >
-              {RESUME_DATA.summary}
+              {summaryBefore}
+              <strong className="box-decoration-clone rounded bg-[#C8D9E6]/55 px-1 py-0.5 font-bold text-[#2F4156]">
+                {RESUME_DATA.education.institution}
+              </strong>
+              {summaryAfter}
             </motion.p>
 
             <motion.div
